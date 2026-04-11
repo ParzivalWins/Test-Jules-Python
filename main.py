@@ -50,10 +50,11 @@ plt.figure(figsize=(10, 6))
 # 'label' provides a name for the line, which will be shown in the legend.
 plt.plot(df['Month'], df['Revenue'], marker='o', linestyle='-', color='b', label='Revenue')
 plt.plot(df['Month'], df['Expenses'], marker='s', linestyle='--', color='r', label='Expenses')
+plt.plot(df['Month'], df['Profit'], marker='^', linestyle='-.', color='g', label='Profit')
 
 # --- 4. Customize and Display the Plot ---
 # Adding titles and labels makes the plot easier to understand.
-plt.title('Monthly Revenue and Expenses', fontsize=16)
+plt.title('Monthly Revenue, Expenses, and Profit', fontsize=16)
 plt.xlabel('Month', fontsize=12)
 plt.ylabel('Amount (in USD)', fontsize=12)
 
