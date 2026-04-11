@@ -46,7 +46,7 @@ class LinearTool:
         }
         """
         data = self._query_linear(query)
-        if data and 'data' in data and 'issues' in data:
+        if data and 'data' in data and 'issues' in data['data']:
             all_issues = data['data']['issues']['nodes']
             return [issue for issue in all_issues if issue.get('state', {}).get('name') == 'Backlog']
         return []
@@ -63,7 +63,7 @@ class LinearTool:
         }
         """
         data = self._query_linear(query)
-        if data and 'data' in data and 'teams' in data and data['data']['teams']['nodes']:
+        if data and 'data' in data and 'teams' in data['data'] and data['data']['teams']['nodes']:
             return data['data']['teams']['nodes'][0]['id']
         return None
 
