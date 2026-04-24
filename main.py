@@ -1,9 +1,9 @@
 # main.py
 # Import the necessary libraries:
-# - pandas is used for data manipulation and reading CSV files.
+# - csv is used for reading CSV files.
 # - matplotlib.pyplot is used for creating plots and visualizations.
 # - io is used to treat a string as a file, making this example self-contained.
-import pandas as pd
+import csv
 import matplotlib.pyplot as plt
 import io
 
@@ -26,30 +26,39 @@ Jun,7100,4300,2800
 csv_file_simulator = io.StringIO(csv_data)
 
 
-# --- 2. Load Data into a pandas DataFrame ---
-# A DataFrame is a 2D labeled data structure, like a spreadsheet.
-# We use read_csv to parse the data into a DataFrame.
-df = pd.read_csv(csv_file_simulator)
+# --- 2. Load Data from CSV ---
+# We use the built-in csv module to parse the data.
+reader = csv.DictReader(csv_file_simulator)
+data = list(reader)
 
-# You can print the DataFrame to see how pandas has structured the data.
+# You can print the data to see how it has been structured.
 print("--- Data loaded from CSV ---")
-print(df)
+# Print header
+print(f"{'':>3} {'Month':<6} {'Revenue':>7} {'Expenses':>8} {'Profit':>6}")
+# Print rows (matching pandas default output style)
+for i, row in enumerate(data):
+    print(f"{i:>3} {row['Month']:<6} {row['Revenue']:>7} {row['Expenses']:>8} {row['Profit']:>6}")
 print("\n")
 
 
 # --- 3. Create a Plot ---
 # We'll create a line plot to visualize revenue and expenses over time.
 
+# Extract data for plotting
+months = [row['Month'] for row in data]
+revenue = [int(row['Revenue']) for row in data]
+expenses = [int(row['Expenses']) for row in data]
+
 # plt.figure() creates a figure object, which is the container for the plot.
 # figsize=(10, 6) sets the width and height of the plot in inches.
 plt.figure(figsize=(10, 6))
 
 # plt.plot() draws the lines on the plot.
-# We provide the x-axis data (df['Month']) and y-axis data (df['Revenue']).
+# We provide the x-axis data (months) and y-axis data (revenue).
 # 'marker' adds a symbol at each data point (e.g., 'o' for a circle).
 # 'label' provides a name for the line, which will be shown in the legend.
-plt.plot(df['Month'], df['Revenue'], marker='o', linestyle='-', color='b', label='Revenue')
-plt.plot(df['Month'], df['Expenses'], marker='s', linestyle='--', color='r', label='Expenses')
+plt.plot(months, revenue, marker='o', linestyle='-', color='b', label='Revenue')
+plt.plot(months, expenses, marker='s', linestyle='--', color='r', label='Expenses')
 
 # --- 4. Customize and Display the Plot ---
 # Adding titles and labels makes the plot easier to understand.
